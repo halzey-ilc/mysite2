@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Мои задачи{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Мои задачи</h1>
+    <a class="btn btn-primary" href="{% url 'todo:task_create' %}">Создать задачу</a>
+  </div>
+
+  {% if tasks %}
+    <ul class="list-group">
+      {% for task in tasks %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{% if task.completed %}<s>{{ task.title }}</s>{% else %}{{ task.title }}{% endif %}</strong>
+            <div class="small text-muted">{{ task.description|truncatechars:100 }}</div>
+          </div>
+          <div>
+            <a href="{% url 'todo:toggle_complete' task.pk %}" class="btn btn-sm btn-outline-success me-2">Toggle</a>
+            <a href="{% url 'todo:task_update' task.pk %}" class="btn btn-sm btn-outline-secondary me-2">Edit</a>
+            <form method="post" action="{% url 'todo:task_delete' task.pk %}" style="display:inline">{% csrf_token %}
+              <button class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Задач нет. Создайте новую.</p>
+  {% endif %}
+{% endblock %}
